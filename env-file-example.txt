@@ -1,0 +1,12 @@
+// Copy the text below into a ".env" file and fill it in your own values
+// Please do not publish your own DSN publically!
+
+``
+
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET_KEY="T0pS3cr3tK3y1s@STr1Ng"
+
+// Add dsn here. Do not publish online!
+SENTRY_DSN=""
+
+``

@@ -1,7 +1,12 @@
+//Root
 import express from "express";
 import * as Sentry from "@sentry/node";
 import "dotenv/config";
 
+//Routes
+import loginRouter from "./routes/login.js";
+
+//Errors
 import notFoundErrorHandler from "./middelware/notFoundErrorHandler";
 import badRequestErrorHandler from "./middelware/badRequestErrorHandler";
 import errorHandler from "./middelware/errorHandler";

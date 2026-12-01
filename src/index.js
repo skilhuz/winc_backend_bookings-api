@@ -5,8 +5,10 @@ import "dotenv/config";
 
 //Routes
 import loginRouter from "./routes/login.js";
+import usersRouter from "./routes/users.js";
 
 //Errors
+import log from "./middelware/logMiddleware.js";
 import notFoundErrorHandler from "./middelware/notFoundErrorHandler";
 import badRequestErrorHandler from "./middelware/badRequestErrorHandler";
 import errorHandler from "./middelware/errorHandler";
@@ -31,6 +33,10 @@ app.get("/", (req, res) => {
   res.send("Hello world!");
 });
 
-app.listen(3000, () => {
-  console.log("Server is listening on port 3000");
+app.use("/login", loginRouter);
+app.use("/users", usersRouter);
+
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server is listening on ${port}`);
 });

@@ -1,6 +1,6 @@
 import { Router } from "express";
-import auth from "../middelware/auth.js";
-import validateHost from "../middelware/validateHost.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import validateHost from "../middleware/validateHost.js";
 import getHosts from "../services/hosts/getHosts.js";
 import getHostById from "../services/hosts/getHostById.js";
 import createHost from "../services/hosts/createHost.js";
@@ -19,7 +19,7 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-router.post("/", auth, validateHost, async (req, res, next) => {
+router.post("/", authMiddleware, validateHost, async (req, res, next) => {
   try {
     const {
       username,
@@ -55,7 +55,7 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-router.put("/:id", auth, validateHost, async (req, res, next) => {
+router.put("/:id", authMiddleware, validateHost, async (req, res, next) => {
   try {
     const { id } = req.params;
     const {
@@ -76,21 +76,17 @@ router.put("/:id", auth, validateHost, async (req, res, next) => {
       pictureUrl,
       aboutMe,
     });
-    res
-      .status(200)
-      .json({ message: `Host with id ${id} is successfully updated` });
+    res.status(200).json({ message: `Host with id ${id} has been updated` });
   } catch (error) {
     next(error);
   }
 });
 
-router.delete("/:id", auth, async (req, res, next) => {
+router.delete("/:id", authMiddleware, async (req, res, next) => {
   try {
     const { id } = req.params;
     await deleteHostById(id);
-    res
-      .status(200)
-      .json({ message: `Host with ${id} is successfully deleted` });
+    res.status(200).json({ message: `Host with id ${id} has been deleted` });
   } catch (error) {
     next(error);
   }

@@ -1,10 +1,10 @@
 import { PrismaClient } from "@prisma/client";
-import NotFoundError from "../../errors/NotFoundError";
-import assertUsernameAvailable from "../../utils/assertUsernameAvailable";
+import NotFoundError from "../../errors/NotFoundError.js";
+import checkUsernameAvailability from "../../utils/checkUsernameAvailability.js";
 
 const updateUserById = async (id, updatedUser) => {
   if (updatedUser.username) {
-    await assertUsernameAvailable("user", updatedUser.username, id);
+    await checkUsernameAvailability("user", updatedUser.username, id);
   }
 
   const prisma = new PrismaClient();

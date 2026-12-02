@@ -6,18 +6,21 @@ import "dotenv/config";
 //Import Routes
 import loginRouter from "./routes/login.js";
 import usersRouter from "./routes/users.js";
-import hostsRouter from ".routes/hosts.js";
+import hostsRouter from "./routes/hosts.js";
+import propertiesRouter from "./routes/properties.js";
+import bookingsRouter from "./routes/bookings.js";
+import reviewsRouter from "./routes/reviews.js";
 
 //Import Error Handling
-import log from "./middelware/logMiddleware.js";
-import notFoundErrorHandler from "./middelware/notFoundErrorHandler";
-import badRequestErrorHandler from "./middelware/badRequestErrorHandler";
-import errorHandler from "./middelware/errorHandler";
+import log from "./middleware/logMiddleware.js";
+import notFoundErrorHandler from "./middleware/notFoundErrorHandler.js";
+import badRequestErrorHandler from "./middleware/badRequestErrorHandler.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
 
 //Sentry set up
-//Make .env file using example text and add DSN
+//Make .env file using example text and add DSN to .env
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
   integrations: [
@@ -32,7 +35,6 @@ Sentry.init({
 app.use(Sentry.Handlers.requestHandler());
 app.use(Sentry.Handlers.tracingHandler());
 
-//Root middleware
 app.use(express.json());
 app.use(log);
 
@@ -44,6 +46,9 @@ app.get("/", (req, res) => {
 app.use("/login", loginRouter);
 app.use("/users", usersRouter);
 app.use("/hosts", hostsRouter);
+app.use("/properties", propertiesRouter);
+app.use("/bookings", bookingsRouter);
+app.use("/reviews", reviewsRouter);
 
 //Error Handling
 app.use(notFoundErrorHandler);

@@ -1,15 +1,23 @@
 import { PrismaClient } from "@prisma/client";
+import checkUsernameAvailability from "../../utils/checkUsernameAvailability.js";
 import omitPassword from "../../utils/omitPassword.js";
 
-const getUserById = async (id) => {
-  const prisma = new PrismaClient();
-  const user = await prisma.user.findUnique({ where: { id } });
+const createUser = async (
+  username,
+  password,
+  name,
+  email,
+  phoneNumber,
+  pictureUrl,
+) => {
+  await checkUsernameAvailability("user", username);
 
-  if (!user) {
-    throw new NotFoundError("User", id);
-  }
+  const prisma = new PrismaClient();
+  const user = await prisma.user.create({
+    data: { username, password, name, email, phoneNumber, pictureUrl },
+  });
 
   return omitPassword(user);
 };
 
-export default getUserById;
+export default createUser;

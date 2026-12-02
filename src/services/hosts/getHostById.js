@@ -13,7 +13,7 @@ const getHostById = async (id) => {
     throw new NotFoundError("Host", id);
   }
 
-  return omitPassword(user);
+  return omitPassword(host);
 };
 
 export default getHostById;

@@ -7,7 +7,7 @@ router.post("/", async (req, res, next) => {
   try {
     const { username, password } = req.body;
 
-    // Wrong type of credentials or not inputing a username/pw returns 400
+    // Wrong type of credentials or not inputting a username/pw returns 400
     if (
       typeof username !== "string" ||
       typeof password !== "string" ||
@@ -16,7 +16,7 @@ router.post("/", async (req, res, next) => {
     ) {
       return res
         .status(400)
-        .json({ message: "A username and password are required." });
+        .json({ message: "A username and password are required" });
     }
 
     const token = await login(username, password);
@@ -24,7 +24,7 @@ router.post("/", async (req, res, next) => {
     if (!token) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
-    res.status(200).json({ message: "Successfully logged in!", token });
+    res.status(200).json({ message: "Successfully logged in", token });
   } catch (error) {
     next(error);
   }

@@ -1,12 +1,12 @@
-// Copy the text below into a ".env" file and fill it in your own values
-// Please do not publish your own DSN publically!
+# Copy the text below into a ".env" file and fill it in your own values
+# Please remember to remove your DSN before you share or publish!
 
-``
 
-DATABASE_URL="file:./dev.db"
-AUTH_SECRET_KEY="T0pS3cr3tK3y1s@STr1Ng"
-
-// Add dsn here. Do not publish online!
+```
+DATABASE_URL="file:./prisma/dev.db"
+AUTH_SECRET_KEY="dev-secret"
 SENTRY_DSN=""
+NODE_ENV=development
+SENTRY_ENVIRONMENT=development
 
-``
+```

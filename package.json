@@ -4,6 +4,9 @@
   "type": "module",
   "description": "REST API for managing bookings using Express, Prisma, Sentry, and SQLite",
   "main": "src/index.js",
+  "prisma": {
+    "seed": "node ./prisma/seed.js"
+  },
   "scripts": {
     "dev": "nodemon src/index.js",
     "test-positive": "newman run \"./postman/collections/Bookings API.json\" -e \"./postman/environments/Local.postman_environment.json\"",
@@ -29,6 +32,6 @@
     "prisma": "^6.19.3"
   },
   "engines": {
-    "node": ">=18 <19"
+    "node": ">=18"
   }
 }

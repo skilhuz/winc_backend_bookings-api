@@ -1,0 +1,141 @@
+Bookings API Negative
+
+❏ users / {userId}
+↳ Get user by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 14ms]
+  GET http://0.0.0.0:3000/users/:userId [404 Not Found, 292B, 2ms]
+  ✓  Response status code is 404
+
+↳ Update user by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/users/d4567890-12 [404 Not Found, 296B, 3ms]
+  ✓  Response status code is 404
+
+↳ Delete user by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  DELETE http://0.0.0.0:3000/users/d4567890-12ef-01 [404 Not Found, 301B, 2ms]
+  ✓  Response status code is 404
+
+❏ users
+↳ Create a new user
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 3ms]
+  POST http://0.0.0.0:3000/users [400 Bad Request, 398B, 1ms]
+  ✓  Response status code is 400
+
+❏ hosts / {hostId}
+↳ Get host by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/hosts/:hostId [404 Not Found, 292B, 2ms]
+  ✓  Response status code is 404
+
+↳ Update host by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/hosts/:hostId [404 Not Found, 292B, 3ms]
+  ✓  Response status code is 404
+
+↳ Delete host by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  DELETE http://0.0.0.0:3000/hosts/:hostId [404 Not Found, 292B, 2ms]
+  ✓  Response status code is 404
+
+❏ hosts
+↳ Create a new host
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 3ms]
+  POST http://0.0.0.0:3000/hosts [400 Bad Request, 423B, 2ms]
+  ✓  Response status code is 400
+
+❏ properties / {propertyId}
+↳ Get deleted property by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/properties/a9876543-21dc-4321-ba98-fedcba098765 [404 Not Found, 325B, 2ms]
+  ✓  Response status code is 404
+
+↳ Get non-existent property by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/properties/w0123456-78f0-1234-5678-9abcdef01234 [404 Not Found, 325B, 2ms]
+  ✓  Response status code is 404
+
+↳ Update property by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/properties/a9876543-21dc-4321-ba98-fedcba098765 [404 Not Found, 325B, 2ms]
+  ✓  Response status code is 404
+
+↳ Delete property by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 1ms]
+  DELETE http://0.0.0.0:3000/properties/a9876543-21dc-4321-ba98-fedcba098765 [404 Not Found, 325B, 1ms]
+  ✓  Response status code is 404
+
+❏ properties
+↳ Create a new property
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  POST http://0.0.0.0:3000/properties [400 Bad Request, 495B, 1ms]
+  ✓  Response status code is 400
+
+❏ bookings / {bookingId}
+↳ Get booking by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/bookings/f0123456-78ab-cdef-0123-456789abcdef [404 Not Found, 324B, 2ms]
+  ✓  Response status code is 404
+
+↳ Update booking by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/bookings/f0123456-78ab-cdef-0123-456789abcdef [404 Not Found, 324B, 2ms]
+  ✓  Response status code is 404
+
+↳ Delete booking by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  DELETE http://0.0.0.0:3000/bookings/f0123456-78ab-cdef-0123-456789abcdef [404 Not Found, 324B, 2ms]
+  ✓  Response status code is 404
+
+❏ bookings
+↳ Create a new booking
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  POST http://0.0.0.0:3000/bookings [400 Bad Request, 455B, 0µs]
+  ✓  Response status code is 400
+
+❏ reviews / {reviewId}
+↳ Get review by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/reviews/j0123456-78f0-1234-5678-9abcdef01234 [404 Not Found, 323B, 3ms]
+  ✓  Response status code is 404
+
+↳ Update review by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/reviews/j0123456-78f0-1234-5678-9abcdef01234 [404 Not Found, 323B, 2ms]
+  ✓  Response status code is 404
+
+↳ Delete review by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  DELETE http://0.0.0.0:3000/reviews/j0123456-78f0-1234-5678-9abcdef01234 [404 Not Found, 323B, 1ms]
+  ✓  Response status code is 404
+
+❏ reviews
+↳ Create a new review
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  POST http://0.0.0.0:3000/reviews [400 Bad Request, 352B, 1ms]
+  ✓  Response status code is 400
+
+→ User Login
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 1ms]
+  POST http://0.0.0.0:3000/login [401 Unauthorized, 278B, 1ms]
+  ✓  Response status code is 401
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              44 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              44 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              22 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              22 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 380ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 6.82kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 2ms [min: 1ms, max: 14ms, s.d.: 1ms] │
+└─────────────────────────────────────────────────────────────┘

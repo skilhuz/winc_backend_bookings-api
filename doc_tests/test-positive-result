@@ -1,0 +1,184 @@
+Bookings API
+
+❏ users / {userId}
+↳ Get user by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 47ms]
+  GET http://0.0.0.0:3000/users/e5678901-23f0-1234-5678-9abcdef01234 [200 OK, 460B, 34ms]
+  ✓  Response status code should be 200
+  ✓  Id should be a non-empty string
+
+↳ Update user by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 3ms]
+  PUT http://0.0.0.0:3000/users/e5678901-23f0-1234-5678-9abcdef01234 [200 OK, 315B, 5ms]
+  ✓  Response status code should be 200
+
+↳ Delete user by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 3ms]
+  DELETE http://0.0.0.0:3000/users/e5678901-23f0-1234-5678-9abcdef01234 [200 OK, 315B, 4ms]
+  ✓  Response status code should be 200
+
+❏ users
+↳ Get all users
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 3ms]
+  GET http://0.0.0.0:3000/users [200 OK, 1.13kB, 2ms]
+  ✓  Response status code should be 200
+  ✓  Response is an array
+
+↳ Create a new user
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  POST http://0.0.0.0:3000/users [201 Created, 454B, 3ms]
+  ✓  Response status code should be 201
+
+❏ hosts / {hostId}
+↳ Get host by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/hosts/e2345678-90bc-def0-0123-456789abcdef [200 OK, 905B, 2ms]
+  ✓  Response status code should be 200
+  ✓  ID is a non-empty string
+
+↳ Update host by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 4ms]
+  PUT http://0.0.0.0:3000/hosts/e2345678-90bc-def0-0123-456789abcdef [200 OK, 315B, 5ms]
+  ✓  Response status code should be 200
+
+↳ Delete host by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 3ms]
+  DELETE http://0.0.0.0:3000/hosts/e2345678-90bc-def0-0123-456789abcdef [200 OK, 315B, 3ms]
+  ✓  Response status code should be 200
+
+❏ hosts
+↳ Get all hosts
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/hosts [200 OK, 3.68kB, 1ms]
+  ✓  Response status code should be 200
+  ✓  Response body is an array
+
+↳ Create a new host
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 1ms]
+  POST http://0.0.0.0:3000/hosts [201 Created, 536B, 3ms]
+  ✓  Response status code should be 201
+
+❏ properties / {propertyId}
+↳ Get property by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/properties/a9876543-21dc-4321-ba98-fedcba098765 [200 OK, 653B, 3ms]
+  ✓  Response status code should be 200
+  ✓  Id should be a non-empty string
+
+↳ Update property by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/properties/a9876543-21dc-4321-ba98-fedcba098765 [200 OK, 319B, 2ms]
+  ✓  Response status code should be 200
+
+↳ Delete property by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 1ms]
+  DELETE http://0.0.0.0:3000/properties/a9876543-21dc-4321-ba98-fedcba098765 [200 OK, 319B, 2ms]
+  ✓  Response status code should be 200
+
+❏ properties
+↳ Get all properties
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/properties [200 OK, 3.16kB, 2ms]
+  ✓  Response status code should be 200
+  ✓  Response is an array with at least one element
+  ✓  maxGuestCount is a non-negative integer
+
+↳ Create a new property
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 1ms]
+  POST http://0.0.0.0:3000/properties [201 Created, 585B, 4ms]
+  ✓  Response status code should be 201
+
+❏ bookings / {bookingId}
+↳ Get booking by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/bookings/f0123456-78ab-cdef-0123-456789abcdef [200 OK, 532B, 2ms]
+  ✓  Response status code should be 200
+  ✓  Id should be a non-empty string
+  ✓  userId is a non-empty string
+  ✓  propertyId should be a non-empty string
+
+↳ Update booking by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/bookings/f0123456-78ab-cdef-0123-456789abcdef [200 OK, 318B, 3ms]
+  ✓  Response status code should be 200
+
+↳ Delete booking by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  DELETE http://0.0.0.0:3000/bookings/f0123456-78ab-cdef-0123-456789abcdef [200 OK, 318B, 2ms]
+  ✓  Response status code should be 200
+
+❏ bookings
+↳ Get all bookings
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/bookings [200 OK, 529B, 2ms]
+  ✓  Response status code should be 200
+  ✓  Response is an array
+  ✓  Id should be a non-empty string
+  ✓  userId is a non-empty string
+
+↳ Create a new booking
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 1ms]
+  POST http://0.0.0.0:3000/bookings [201 Created, 537B, 4ms]
+  ✓  Response status code should be 201
+
+❏ reviews / {reviewId}
+↳ Get review by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  GET http://0.0.0.0:3000/reviews/j0123456-78f0-1234-5678-9abcdef01234 [200 OK, 477B, 2ms]
+  ✓  Response status code should be 200
+  ✓  Response has the required fields
+  ✓  Id is a non-empty string
+  ✓  userId is a non-empty string
+  ✓  propertyId is a non-empty string
+
+↳ Update review by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  PUT http://0.0.0.0:3000/reviews/j0123456-78f0-1234-5678-9abcdef01234 [200 OK, 317B, 2ms]
+  ✓  Response status code should be 200
+
+↳ Delete review by ID
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  DELETE http://0.0.0.0:3000/reviews/j0123456-78f0-1234-5678-9abcdef01234 [200 OK, 317B, 3ms]
+  ✓  Response status code should be 200
+
+❏ reviews
+↳ Get all reviews
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 3ms]
+  GET http://0.0.0.0:3000/reviews [200 OK, 898B, 3ms]
+  ✓  Response status code should be 200
+  ✓  Response is an array with at least one element
+  ✓  Id is a non-empty string
+  ✓  userId is a non-empty string
+  ✓  propertyId is a non-empty string
+
+↳ Create a new review
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  POST http://0.0.0.0:3000/reviews [201 Created, 472B, 5ms]
+  ✓  Response status code should be 201
+
+→ User Login
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  POST http://0.0.0.0:3000/login [200 OK, 452B, 2ms]
+  ✓  Response status code should be 200
+  ✓  Response has the required field 'token'
+  ✓  Token is a non-empty string
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              52 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              52 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              26 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              49 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 549ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 18.08kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 47ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

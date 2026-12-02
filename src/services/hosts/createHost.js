@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
-import assertUsernameAvailable from "../../utils/assertUsernameAvailable";
-import omitPassword from "../../utils/omitPassword";
+import checkUsernameAvailability from "../../utils/checkUsernameAvailability.js";
+import omitPassword from "../../utils/omitPassword.js";
 
 const createHost = async (
   username,
@@ -11,7 +11,7 @@ const createHost = async (
   pictureUrl,
   aboutMe,
 ) => {
-  await assertUsernameAvailable("host", username);
+  await checkUsernameAvailability("host", username);
 
   const prisma = new PrismaClient();
   const host = await prisma.host.create({

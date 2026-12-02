@@ -1,6 +1,6 @@
 import { Router } from "express";
-import auth from "../middelware/auth.js";
-import validateUser from "../middelware/validateUser.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import validateUser from "../middleware/validateUser.js";
 import getUsers from "../services/users/getUsers.js";
 import getUserById from "../services/users/getUserById.js";
 import createUser from "../services/users/createUser.js";
@@ -19,7 +19,7 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-router.post("/", auth, validateUser, async (req, res, next) => {
+router.post("/", authMiddleware, validateUser, async (req, res, next) => {
   try {
     const { username, password, name, email, phoneNumber, pictureUrl } =
       req.body;
@@ -47,7 +47,7 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-router.put("/:id", auth, validateUser, async (req, res, next) => {
+router.put("/:id", authMiddleware, validateUser, async (req, res, next) => {
   try {
     const { id } = req.params;
     const { username, password, name, email, phoneNumber, pictureUrl } =
@@ -60,21 +60,17 @@ router.put("/:id", auth, validateUser, async (req, res, next) => {
       phoneNumber,
       pictureUrl,
     });
-    res
-      .status(200)
-      .json({ message: `User with id ${id} is successfully updated` });
+    res.status(200).json({ message: `User with id ${id} has been updated` });
   } catch (error) {
     next(error);
   }
 });
 
-router.delete("/:id", auth, async (req, res, next) => {
+router.delete("/:id", authMiddleware, async (req, res, next) => {
   try {
     const { id } = req.params;
     await deleteUserById(id);
-    res
-      .status(200)
-      .json({ message: `User with ${id} is successfully deleted` });
+    res.status(200).json({ message: `User with id ${id} has been deleted` });
   } catch (error) {
     next(error);
   }

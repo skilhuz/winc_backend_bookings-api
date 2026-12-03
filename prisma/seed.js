@@ -1,5 +1,3 @@
-// HEY STEPH - this is your personal reminder to clean up your chaos-goblin coding after each file.
-// Much appreciated from future Steph.
 
 import { PrismaClient } from "@prisma/client";
 import { readFileSync } from "fs";

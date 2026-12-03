@@ -2,11 +2,11 @@
 # Please remember to remove your DSN before you share or publish!
 
 
-```
-DATABASE_URL="file:./prisma/dev.db"
-AUTH_SECRET_KEY="dev-secret"
+
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET_KEY="dev-secret-example"
 SENTRY_DSN=""
 NODE_ENV=development
 SENTRY_ENVIRONMENT=development
 
-```
+

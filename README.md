@@ -2,7 +2,7 @@
 
 This is the final project for the backend module of Winc Academy. It is a REST API for an online booking app using Express, Prisma, Sentry.io, and SQLite.
 
-A DSN is not provided because that would be a security issue. If you download this to test then you'll need to create your own .env file, get a Sentry account, grab your DSN from Sentry, and paste it into your .env. I've provided an exmaple of what text should go into your .env file.
+A DSN is not provided because that would be a security issue. If you download this to test then you'll need to create your own .env file, get a Sentry account, grab your DSN from Sentry, and paste it into your .env. I've provided an example of what text should go into your .env file.
 
 ---
 
@@ -65,6 +65,6 @@ the negative tests. Expected result: both runs finish with **0 failed**.
 
 This module was, I'll admit, the biggest out-of-my-comfort zone. While I feel comfortable-ish given my background in frontend and javascript as a digital designer, the idea of databases and server-side programming used to make me wince. But having gone through the module, the exercises, and finally this very project, I can walk out of this with at least a nice solid foundation that I can use at work WITH backend developers without necessarily becoming one myself. And I'll actually understand them now. That's, for me, a big win. I learned A LOT, that's for sure.
 
-## AI usuage
+## AI usage
 
-AI has been used to explain and break down concepts during the module and used to debug in the project to catch errors like mispellings, finding missed components like forgetten .js to some import links and a missing or wrongly placed ,/)/}/ that broke code. It notified me around larger errors created from VScode auto-completion that required tracking down to redo. The amount of times I had to go back and redo req, res - even id, because VScode decided it should be requestAnimationFrame or resizeBy almost drove me insane. I also used it to troubleshoot prisma seed to work with the terminal because import from ... assert { type: "json" } only brought errors and I then found out import assert is depreciated for new verzions of node - so the seed script reads the JSON files with fs and JSON.parse.
+AI has been used to explain and break down concepts during the module and used to debug in the project to catch errors like misspellings, finding missed components like forgotten .js to some import links and a missing or wrongly placed ,/)/}/ that broke code. It notified me around larger errors created from VScode auto-completion that required tracking down to redo. The amount of times I had to go back and redo req, res - even id, because VScode decided it should be requestAnimationFrame or resizeBy almost drove me insane. I also used it to troubleshoot prisma seed to work with the terminal because import from ... assert { type: "json" } only brought errors and I then found out import assert is depreciated for new verzions of node - so the seed script reads the JSON files with fs and JSON.parse.
